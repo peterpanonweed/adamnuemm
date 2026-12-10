@@ -657,6 +657,7 @@ body::before{display:none;}
 .doku-badge{position:absolute;top:12px;left:12px;z-index:2;font:800 13px/1 var(--fh);letter-spacing:.02em;padding:6px 9px 5px;color:#fff;background:#111;}
 .doku-badge.arte{background:#fa481c;text-transform:lowercase;font-size:15px;letter-spacing:-.01em;}
 .doku-badge.netflix{background:#000;color:#e50914;}
+.doku-badge.ard{background:#0b2f6b;color:#fff;}
 .doku-badge.zdf{background:#fa7d19;color:#fff;}
 #dokuOv .sender{font:800 13px/1 var(--fh);color:#fff;background:#fa7d19;padding:5px 7px 4px;border-radius:2px;}
 .doku-rec{position:absolute;bottom:12px;left:12px;z-index:2;font:500 10px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:6px 8px;}
@@ -937,6 +938,26 @@ body::before{display:none;}
         <div class="video-play-overlay"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
       </div>
       <div class="video-meta"><div class="video-cat" data-de="Off-Stimme · Terra X" data-en="Voice-over · Terra X">Off-Stimme · Terra X</div><div class="video-title">Gustave Eiffel – Der Mann, der den Eiffelturm erfand</div></div>
+    </div>
+
+    <div class="video-card doku-card" data-cat="doku" onclick="openDoku(5)">
+      <div class="video-thumb">
+        <img src="doku-franz-marc.jpg" alt="Franz Marc. Zwischen den Zeiten" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <span class="doku-badge arte">arte</span>
+        <span class="doku-rec" data-de="Off-Stimme" data-en="Voice-over">Off-Stimme</span>
+        <div class="video-play-overlay"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-meta"><div class="video-cat" data-de="Off-Stimme · Erzähler" data-en="Voice-over · Narrator">Off-Stimme · Erzähler</div><div class="video-title">Franz Marc. Zwischen den Zeiten</div></div>
+    </div>
+
+    <div class="video-card doku-card" data-cat="doku" onclick="openDoku(6)">
+      <div class="video-thumb">
+        <img src="doku-lost-boys.jpg" alt="Lost Boys – Der Fall US5" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <span class="doku-badge ard">ARD</span>
+        <span class="doku-rec" data-de="Overvoice" data-en="Voice-over">Overvoice</span>
+        <div class="video-play-overlay"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-meta"><div class="video-cat" data-de="Overvoice · Izzy" data-en="Voice-over · Izzy">Overvoice · Izzy</div><div class="video-title">Lost Boys – Der Fall US5</div></div>
     </div>
 
     <div class="video-card doku-card" data-cat="doku" onclick="openDoku(1)">
@@ -2072,7 +2093,7 @@ loadNews().then(() => {
 </script>
 
 <script>
-const DOKU_OV = [{"datei": "doku-eiffel.mp4", "thumb": "doku-eiffel.jpg", "sender": "ZDF", "tag_de": "Off-Stimme", "tag_en": "Voice-over", "art_de": "Off-Stimme · Terra X", "art_en": "Voice-over · Terra X", "titel": "Gustave Eiffel – Der Mann, der den Eiffelturm erfand", "ov_logo": "", "ov_kopf": "Terra X", "ov_sender": "ZDF", "ov_zeile_de": "Off-Stimme", "ov_zeile_en": "Voice-over"}, {"datei": "doku-raygun.mp4", "thumb": "doku-raygun.jpg", "sender": "NETFLIX", "tag_de": "Overvoice", "tag_en": "Voice-over", "art_de": "Overvoice · Doku", "art_en": "Voice-over · Documentary", "titel": "Untold: Raygun", "ov_logo": "logo-netflix.svg", "ov_kopf": "", "ov_zeile_de": "Overvoice", "ov_zeile_en": "Voice-over"}, {"datei": "doku-sobibor.mp4", "thumb": "doku-sobibor.jpg", "sender": "arte", "tag_de": "Off-Stimme", "tag_en": "Voice-over", "art_de": "Off-Stimme · Zeitzeuge Toivi Blatt", "art_en": "Voice-over · Witness Toivi Blatt", "titel": "Sobibor – Anatomie eines Vernichtungslagers", "ov_logo": "logo-arte.svg", "ov_kopf": "Doku", "ov_zeile_de": "Off-Stimme · Zeitzeuge Toivi Blatt", "ov_zeile_en": "Witness Toivi Blatt"}, {"datei": "doku-quarterback.mp4", "thumb": "doku-quarterback.jpg", "sender": "NETFLIX", "tag_de": "Overvoice", "tag_en": "Voice-over", "art_de": "Overvoice · Jayden Daniels", "art_en": "Voice-over · Jayden Daniels", "titel": "Quarterback – Staffel 3", "ov_logo": "logo-netflix.svg", "ov_kopf": "", "ov_zeile_de": "Overvoice · Jayden Daniels", "ov_zeile_en": "Voice-over · Jayden Daniels"}, {"datei": "doku-babylon-prag.mp4", "thumb": "doku-babylon-prag.jpg", "sender": "arte", "tag_de": "Deutsch auf Deutsch", "tag_en": "German on German", "art_de": "Synchron · Deutsch auf Deutsch", "art_en": "Dubbing · German on German", "titel": "Babylon Prag", "ov_logo": "logo-arte.svg", "ov_kopf": "Doku", "ov_zeile_de": "Deutsch auf Deutsch", "ov_zeile_en": "German on German"}];
+const DOKU_OV = [{"datei": "doku-eiffel.mp4", "thumb": "doku-eiffel.jpg", "sender": "ZDF", "tag_de": "Off-Stimme", "tag_en": "Voice-over", "art_de": "Off-Stimme · Terra X", "art_en": "Voice-over · Terra X", "titel": "Gustave Eiffel – Der Mann, der den Eiffelturm erfand", "ov_logo": "", "ov_kopf": "Terra X", "ov_sender": "ZDF", "ov_zeile_de": "Off-Stimme", "ov_zeile_en": "Voice-over"}, {"datei": "doku-raygun.mp4", "thumb": "doku-raygun.jpg", "sender": "NETFLIX", "tag_de": "Overvoice", "tag_en": "Voice-over", "art_de": "Overvoice · Doku", "art_en": "Voice-over · Documentary", "titel": "Untold: Raygun", "ov_logo": "logo-netflix.svg", "ov_kopf": "", "ov_zeile_de": "Overvoice", "ov_zeile_en": "Voice-over"}, {"datei": "doku-sobibor.mp4", "thumb": "doku-sobibor.jpg", "sender": "arte", "tag_de": "Off-Stimme", "tag_en": "Voice-over", "art_de": "Off-Stimme · Zeitzeuge Toivi Blatt", "art_en": "Voice-over · Witness Toivi Blatt", "titel": "Sobibor – Anatomie eines Vernichtungslagers", "ov_logo": "logo-arte.svg", "ov_kopf": "Doku", "ov_zeile_de": "Off-Stimme · Zeitzeuge Toivi Blatt", "ov_zeile_en": "Witness Toivi Blatt"}, {"datei": "doku-quarterback.mp4", "thumb": "doku-quarterback.jpg", "sender": "NETFLIX", "tag_de": "Overvoice", "tag_en": "Voice-over", "art_de": "Overvoice · Jayden Daniels", "art_en": "Voice-over · Jayden Daniels", "titel": "Quarterback – Staffel 3", "ov_logo": "logo-netflix.svg", "ov_kopf": "", "ov_zeile_de": "Overvoice · Jayden Daniels", "ov_zeile_en": "Voice-over · Jayden Daniels"}, {"datei": "doku-babylon-prag.mp4", "thumb": "doku-babylon-prag.jpg", "sender": "arte", "tag_de": "Deutsch auf Deutsch", "tag_en": "German on German", "art_de": "Synchron · Deutsch auf Deutsch", "art_en": "Dubbing · German on German", "titel": "Babylon Prag", "ov_logo": "logo-arte.svg", "ov_kopf": "Doku", "ov_zeile_de": "Deutsch auf Deutsch", "ov_zeile_en": "German on German"}, {"datei": "doku-franz-marc.mp4", "thumb": "doku-franz-marc.jpg", "sender": "arte", "tag_de": "Off-Stimme", "tag_en": "Voice-over", "art_de": "Off-Stimme · Erzähler", "art_en": "Voice-over · Narrator", "titel": "Franz Marc. Zwischen den Zeiten", "ov_logo": "logo-arte.svg", "ov_kopf": "Doku", "ov_zeile_de": "Off-Stimme", "ov_zeile_en": "Voice-over"}, {"datei": "doku-lost-boys.mp4", "thumb": "doku-lost-boys.jpg", "sender": "ARD", "tag_de": "Overvoice", "tag_en": "Voice-over", "art_de": "Overvoice · Izzy", "art_en": "Voice-over · Izzy", "titel": "Lost Boys – Der Fall US5", "ov_logo": "", "ov_kopf": "SWR · Doku", "ov_sender": "ARD", "ov_zeile_de": "Overvoice · Izzy", "ov_zeile_en": "Voice-over · Izzy"}];
 function openDoku(i){
   const d = DOKU_OV[i];
   openLocalVideo(d.datei, d.titel);
