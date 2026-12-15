@@ -4,15 +4,22 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex,nofollow"/>
-<title>Frohe Weihnachten – Adam Nümm</title>
-<meta name="description" content="Ein kleiner Weihnachtsgruß zum Jahresabschluss – mit dem Hörstück „Der innere Klaus“."/>
-<meta property="og:title" content="Frohe Weihnachten – ein Gruß von Adam Nümm"/>
-<meta property="og:description" content="Zum Jahresabschluss: „Der innere Klaus“ zum Anhören."/>
-<meta property="og:image" content="https://adamnuemm.de/weihnachtsgruss/kachel.jpg"/>
+<title>Adam Nümms Weihnachtsgruß</title>
+<meta name="description" content="Kopfhörer auf: „Der innere Klaus“ – 17 Minuten Weihnachten, gelesen von Adam Nümm. Frohe Feiertage!"/>
+<meta property="og:site_name" content="Adam Nümm"/>
+<meta property="og:locale" content="de_DE"/>
+<meta property="og:title" content="Adam Nümms Weihnachtsgruß 🎄"/>
+<meta property="og:description" content="Kopfhörer auf: „Der innere Klaus“ – 17 Minuten Weihnachten, gelesen von Adam Nümm."/>
+<meta property="og:image" content="https://adamnuemm.de/weihnachtsgruss/vorschau.jpg"/>
 <meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="1260"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Adam Nümms Weihnachtsgruß – ein Strichmännchen springt aus einem Geschenk: „Alles nur Timing“"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://adamnuemm.de/weihnachtsgruss/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Adam Nümms Weihnachtsgruß 🎄"/>
+<meta name="twitter:description" content="Kopfhörer auf: „Der innere Klaus“ – 17 Minuten Weihnachten, gelesen von Adam Nümm."/>
+<meta name="twitter:image" content="https://adamnuemm.de/weihnachtsgruss/vorschau.jpg"/>
 <meta name="theme-color" content="#ffffff"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -210,6 +217,70 @@ body.spielt #spiel .los{display:none;}
 @keyframes pegel{from{height:3px} to{height:13px}}
 @media (prefers-reduced-motion: reduce){ #musikknopf[aria-pressed=true] .pegel i{animation:none; height:10px;} }
 
+/* ---------- Versteckte Überraschung unten links ---------- */
+.ueberraschung{
+  --ink:#161616; --pop:cubic-bezier(.34,1.56,.64,1); --federn:cubic-bezier(.2,1.9,.4,1);
+  position:fixed; z-index:4; left:30px; bottom:0; width:300px; height:260px;
+  background:none; border:0; padding:0; cursor:pointer; color:var(--ink);
+  -webkit-tap-highlight-color:transparent; pointer-events:none;
+}
+.ueberraschung svg{position:absolute; left:0; bottom:0; width:118px; height:auto; overflow:visible; pointer-events:auto;}
+/* Ruhe: nur die Schleife lugt aus dem Bildrand */
+.u-alles{transform:translateY(74px); transition:transform .3s ease;}
+.ueberraschung:hover .u-alles{transform:translateY(68px);}
+.u-deckel{transform-origin:16px 92px; transition:transform .28s ease;}
+.u-figur{transform:translateY(92px); transition:transform .25s ease;}
+.u-koerper{transform-origin:60px 100px;}
+.u-arm{transform-origin:60px 58px;}
+.u-funke{opacity:0; transform-box:fill-box; transform-origin:center;}
+/* Auf: Paket hoch, Deckel klappt nach hinten links weg, Figur federt raus */
+.ueberraschung.zu .u-alles{transform:translateY(74px);}
+.ueberraschung.offen .u-alles{transform:translateY(0); transition:transform .32s var(--pop);}
+.ueberraschung.offen .u-deckel{transform:rotate(-118deg); transition:transform .42s var(--federn) .14s;}
+.ueberraschung.offen .u-figur{transform:translateY(0); transition:transform .5s var(--federn) .2s;}
+.ueberraschung.offen .u-koerper{animation:quetsch .5s ease-out .2s;}
+.ueberraschung.offen .u-arm{animation:winken .34s ease-in-out .75s 4 alternate;}
+.ueberraschung.offen .u-funke{animation:funke .8s ease-out .3s both;}
+.ueberraschung.offen .u-funke:nth-of-type(2){animation-delay:.36s}
+.ueberraschung.offen .u-funke:nth-of-type(3){animation-delay:.42s}
+.ueberraschung.offen .u-funke:nth-of-type(4){animation-delay:.33s}
+@keyframes quetsch{0%{transform:scale(1.15,.75)} 45%{transform:scale(.9,1.12)} 75%{transform:scale(1.04,.97)} 100%{transform:scale(1)}}
+@keyframes winken{from{transform:rotate(6deg)} to{transform:rotate(-30deg)}}
+@keyframes funke{0%{opacity:0; transform:translate(0,14px) scale(.2) rotate(0)} 30%{opacity:1} 100%{opacity:0; transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+
+/* Sprechblase: kommt aus dem Mund nach rechts oben, die Pointe kommt später */
+.u-blase{
+  position:absolute; left:100px; bottom:160px; white-space:nowrap;
+  background:#fff; color:var(--ink); border:2.5px solid var(--ink); border-radius:18px 18px 18px 6px;
+  padding:9px 16px 10px; line-height:1; text-align:left;
+  box-shadow:4px 4px 0 var(--ink);
+  opacity:0; transform:scale(.2); transform-origin:-14px calc(100% + 16px);
+  transition:opacity .12s ease, transform .15s ease;
+}
+.u-blase svg.u-zipfel{position:absolute; left:-17px; bottom:-15px; width:30px; height:24px; pointer-events:none;}
+.u-blase small{
+  display:block; font-family:var(--fm); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(22,22,22,.62); margin-bottom:4px; opacity:0; transition:opacity .1s;
+}
+.u-blase b{
+  display:block; font-family:var(--fh); font-weight:900; font-size:40px; letter-spacing:-.025em;
+  color:var(--rot); text-transform:uppercase; opacity:0; transform:scale(2.2) rotate(-8deg); transform-origin:30% 60%;
+  text-shadow:2px 2px 0 var(--ink);
+}
+.ueberraschung.offen .u-blase{opacity:1; transform:scale(1) rotate(-2deg); transition:opacity .1s ease .85s, transform .4s var(--federn) .85s;}
+.ueberraschung.offen .u-blase small{opacity:1; transition:opacity .2s ease 1.05s;}
+/* … Pause … und dann knallt es rein */
+.ueberraschung.offen .u-blase b{animation:knall .45s var(--federn) 1.75s both;}
+@keyframes knall{0%{opacity:0; transform:scale(2.2) rotate(-8deg)} 60%{opacity:1; transform:scale(.94) rotate(1deg)} 100%{opacity:1; transform:scale(1) rotate(0)}}
+.ueberraschung.tusch .u-blase{animation:tusch .5s var(--federn);}
+@keyframes tusch{0%{transform:scale(1) rotate(-2deg)} 35%{transform:scale(1.18) rotate(3deg)} 100%{transform:scale(1) rotate(-2deg)}}
+.ueberraschung:focus-visible{outline:none;}
+.ueberraschung:focus-visible svg{outline:2px solid var(--akzent); outline-offset:6px; border-radius:6px;}
+@media (prefers-reduced-motion: reduce){
+  .ueberraschung *{transition-duration:.01s!important; transition-delay:0s!important; animation:none!important;}
+  .ueberraschung.offen .u-blase b{opacity:1; transform:none;}
+}
+
 footer{
   position:relative; z-index:2; width:100%; padding:26px 24px 28px; text-align:center;
   font-family:var(--fm); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
@@ -276,6 +347,51 @@ footer a:hover{color:var(--vorn);}
 
   <a class="mehr" href="/#hoerproben" target="_blank" rel="noopener"><span>Eine von meinen Hörproben</span><b>Alle anhören <i aria-hidden="true">→</i></b></a>
 </main>
+
+<button class="ueberraschung zu" id="ueberraschung" type="button" aria-label="Überraschung öffnen">
+  <svg viewBox="0 0 120 196" aria-hidden="true">
+    <g class="u-alles">
+      <!-- Deckel liegt hinten, klappt nach links weg -->
+      <g class="u-deckel">
+        <rect x="19" y="95" width="88" height="15" rx="2.5" fill="var(--ink)"/>
+        <rect x="16" y="92" width="88" height="15" rx="2.5" fill="var(--rot)" stroke="var(--ink)" stroke-width="2.5"/>
+        <rect x="55" y="92" width="10" height="15" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M60 92 c-6 -15 -24 -19 -24 -8 c0 7 13 9 24 8 c11 1 24 -1 24 -8 c0 -11 -18 -7 -24 8z" fill="#fff" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="60" cy="91" r="3.6" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+      </g>
+      <!-- Funken -->
+      <path class="u-funke" style="--dx:-30px;--dy:-34px" d="M30 96 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="var(--rot)" stroke="var(--ink)" stroke-width="1.4"/>
+      <path class="u-funke" style="--dx:34px;--dy:-40px" d="M90 96 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd23f" stroke="var(--ink)" stroke-width="1.4"/>
+      <circle class="u-funke" style="--dx:-14px;--dy:-58px" cx="44" cy="100" r="3" fill="#ffd23f" stroke="var(--ink)" stroke-width="1.4"/>
+      <circle class="u-funke" style="--dx:22px;--dy:-60px" cx="76" cy="100" r="2.6" fill="var(--rot)" stroke="var(--ink)" stroke-width="1.4"/>
+      <!-- Strichmännchen -->
+      <g class="u-figur"><g class="u-koerper" fill="none" stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 50 v52"/>
+        <path d="M60 60 l-17 16"/>
+        <g class="u-arm"><path d="M60 58 l17 -19"/><circle cx="78" cy="38" r="2.6" fill="var(--ink)" stroke="none"/></g>
+        <circle cx="60" cy="33" r="15" fill="#fff"/>
+        <circle cx="54.5" cy="32" r="2" fill="var(--ink)" stroke="none"/>
+        <circle cx="65.5" cy="32" r="2" fill="var(--ink)" stroke="none"/>
+        <circle cx="51" cy="38.5" r="2.8" fill="#ff8a7a" stroke="none" opacity=".75"/>
+        <circle cx="69" cy="38.5" r="2.8" fill="#ff8a7a" stroke="none" opacity=".75"/>
+        <path d="M54.5 38.5 q5.5 6 11 0" stroke-width="2.6"/>
+        <path d="M45 26 c3 -16 26 -20 32 -7 l3 8 c-6 -5 -11 -6 -16 -6 c-8 0 -14 2 -19 5z" fill="var(--rot)" stroke-width="2.4"/>
+        <path d="M44 26.5 q16 -7 31 -3" stroke="#fff" stroke-width="5"/>
+        <path d="M44 26.5 q16 -7 31 -3" stroke-width="1.4" opacity=".0"/>
+        <circle cx="81" cy="27" r="4.4" fill="#fff" stroke-width="2.2"/>
+      </g></g>
+      <!-- Kasten vorne, verdeckt die Beine -->
+      <rect x="23" y="111" width="80" height="86" fill="var(--ink)"/>
+      <rect x="20" y="108" width="80" height="86" fill="var(--rot)" stroke="var(--ink)" stroke-width="2.5"/>
+      <rect x="55" y="108" width="10" height="86" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M27 116 v22" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    </g>
+  </svg>
+  <span class="u-blase">
+    <svg class="u-zipfel" viewBox="0 0 30 24" aria-hidden="true"><path d="M20 0 L2 22 L29 6" fill="#fff" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="-2" width="14" height="6.6" fill="#fff"/></svg>
+    <small>Alles nur</small><b>Timing</b>
+  </span>
+</button>
 
 <footer><a href="/">Adam Nümm</a> · Synchronsprecher · Off-Sprecher · Berlin</footer>
 
@@ -510,6 +626,23 @@ footer a:hover{color:var(--vorn);}
     requestAnimationFrame(bild);
   }
   mass(); zeige(); requestAnimationFrame(bild);
+
+  // Überraschung: Maus drüber öffnet, Maus weg schließt, Tippen (Handy) schaltet, Klick bei offener Blase gibt einen Tusch.
+  const ue = document.getElementById('ueberraschung');
+  if (ue) {
+    const auf = () => { ue.classList.remove('zu'); ue.classList.add('offen'); };
+    const zu  = () => { ue.classList.remove('offen', 'tusch'); ue.classList.add('zu'); };
+    const svg = ue.querySelector('svg');
+    svg.addEventListener('mouseenter', auf);
+    ue.addEventListener('mouseleave', zu);
+    ue.addEventListener('focus', auf);
+    ue.addEventListener('blur', zu);
+    ue.addEventListener('click', () => {
+      if (!ue.classList.contains('offen')) { auf(); return; }
+      ue.classList.remove('tusch'); void ue.offsetWidth; ue.classList.add('tusch');
+    });
+    document.addEventListener('click', e => { if (!ue.contains(e.target)) zu(); });
+  }
 })();
 </script>
 </body>
