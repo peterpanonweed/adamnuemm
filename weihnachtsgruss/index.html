@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Frohe Weihnachten – Adam Nümm</title>
+<meta name="description" content="Ein kleiner Weihnachtsgruß zum Jahresabschluss – mit dem Hörstück „Der innere Klaus“."/>
+<meta property="og:title" content="Frohe Weihnachten – ein Gruß von Adam Nümm"/>
+<meta property="og:description" content="Zum Jahresabschluss: „Der innere Klaus“ zum Anhören."/>
+<meta property="og:image" content="https://adamnuemm.de/weihnachtsgruss/kachel.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="1260"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://adamnuemm.de/weihnachtsgruss/"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --rot:#e0301e;
+  --weiss:#ffffff;
+  --fh:'Archivo', 'Arial Black', sans-serif;
+  --fb:'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fm:'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  /* Zustand „aus“: weißes Blatt, rote Zeichnung */
+  --vorn:#161616;
+  --leise:rgba(22,22,22,.58);
+  --akzent:var(--rot);
+  --strich:rgba(22,22,22,.13);
+  --knopf:var(--rot);
+  --knopf-zeichen:#fff;
+  --ueber:.6s;
+}
+body.an{
+  /* Zustand „an“: rotes Blatt, weiße Zeichnung */
+  --vorn:#fff;
+  --leise:rgba(255,255,255,.8);
+  --akzent:#fff;
+  --strich:rgba(255,255,255,.28);
+  --knopf:#fff;
+  --knopf-zeichen:var(--rot);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{background:var(--weiss);}
+body{
+  min-height:100vh; min-height:100dvh;
+  font-family:var(--fb); color:var(--vorn); line-height:1.6;
+  display:flex; flex-direction:column; align-items:center;
+  overflow-x:hidden;
+  transition:color var(--ueber) ease;
+  -webkit-font-smoothing:antialiased;
+}
+.flut{
+  position:fixed; inset:0; z-index:0; background:var(--rot);
+  clip-path:circle(0px at var(--fx,50%) var(--fy,60%));
+  transition:clip-path .95s cubic-bezier(.7,0,.2,1);
+}
+body.an .flut{clip-path:circle(150vmax at var(--fx,50%) var(--fy,60%));}
+#schnee{position:fixed; inset:0; z-index:1; width:100%; height:100%; pointer-events:none;}
+
+main{
+  position:relative; z-index:2; flex:1;
+  width:100%; max-width:600px; padding:clamp(28px,6vh,64px) 24px 24px;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+.marke{
+  font-family:var(--fm); font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--akzent); transition:color var(--ueber) ease;
+}
+.marke::before{content:'● '; animation:rec 1.2s steps(2) infinite;}
+@keyframes rec{50%{opacity:.15}}
+
+/* ---------- Baum ---------- */
+.baum{
+  margin:clamp(18px,4vh,36px) 0 clamp(16px,3.5vh,30px);
+  width:min(100%,340px);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  background:none; border:0; cursor:pointer; color:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+.baum:focus-visible{outline:2px solid var(--akzent); outline-offset:12px;}
+.stern{width:34px; height:34px; margin-bottom:4px; color:var(--akzent); transition:color var(--ueber) ease;}
+.stern svg{display:block; width:100%; height:100%; transform-origin:50% 54%;}
+body.spielt .stern svg{animation:dreh 9s linear infinite;}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.ast{
+  height:7px; border-radius:4px; width:var(--w);
+  background:var(--strich);
+  transform:scaleX(var(--s,1));
+  transition:background var(--ueber) ease;
+  will-change:transform;
+}
+.ast.voll{background:var(--akzent);}
+.stamm{width:18px; height:26px; margin-top:2px; border-radius:0 0 4px 4px; background:var(--akzent); transition:background var(--ueber) ease;}
+
+/* ---------- Titel ---------- */
+h1{
+  font-family:var(--fh); font-stretch:112%; font-weight:850; text-transform:uppercase;
+  font-size:clamp(34px,9.6vw,62px); line-height:.9; letter-spacing:-.035em;
+  text-wrap:balance;
+}
+h1 span{display:block; color:var(--akzent); transition:color var(--ueber) ease;}
+body.an h1 span{-webkit-text-stroke:0; opacity:.92;}
+
+/* ---------- Spieler ---------- */
+.spieler{width:100%; margin-top:clamp(22px,4.5vh,40px);}
+.stueck{
+  font-family:var(--fm); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--leise); transition:color var(--ueber) ease; margin-bottom:16px;
+}
+.stueck b{font-weight:500; color:var(--vorn); transition:color var(--ueber) ease;}
+.tasten{display:flex; align-items:center; justify-content:center; gap:22px;}
+.tasten button{
+  border:0; background:none; cursor:pointer; color:var(--vorn);
+  font-family:var(--fm); font-size:12px; letter-spacing:.04em;
+  transition:color var(--ueber) ease, transform .15s ease, background var(--ueber) ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sprung{width:48px; height:48px; border-radius:50%; border:1.5px solid var(--strich)!important; transition:border-color var(--ueber) ease, color var(--ueber) ease, transform .15s ease!important;}
+.sprung:hover{border-color:var(--akzent)!important;}
+.tasten button:active{transform:scale(.94);}
+.tasten button:focus-visible{outline:2px solid var(--akzent); outline-offset:4px;}
+#spiel{
+  width:84px; height:84px; border-radius:50%;
+  background:var(--knopf); color:var(--knopf-zeichen);
+  display:grid; place-items:center;
+  box-shadow:0 10px 30px rgba(224,48,30,.28);
+}
+body.an #spiel{box-shadow:0 10px 30px rgba(0,0,0,.18);}
+#spiel:hover{transform:scale(1.05);}
+#spiel:active{transform:scale(.96);}
+#spiel svg{width:30px; height:30px; display:block;}
+#spiel .pause{display:none;}
+body.spielt #spiel .pause{display:block;}
+body.spielt #spiel .los{display:none;}
+
+.leiste{display:flex; align-items:center; gap:14px; margin-top:22px;}
+.zeit{font-family:var(--fm); font-size:12.5px; font-variant-numeric:tabular-nums; color:var(--leise); min-width:44px; transition:color var(--ueber) ease;}
+.zeit:first-child{text-align:right;}
+.zeit:last-child{text-align:left;}
+#lauf{
+  -webkit-appearance:none; appearance:none; flex:1; height:22px; background:transparent; cursor:pointer;
+}
+#lauf::-webkit-slider-runnable-track{
+  height:3px; border-radius:2px;
+  background:linear-gradient(to right, var(--akzent) var(--p,0%), var(--strich) var(--p,0%));
+}
+#lauf::-moz-range-track{height:3px; border-radius:2px; background:var(--strich);}
+#lauf::-moz-range-progress{height:3px; border-radius:2px; background:var(--akzent);}
+#lauf::-webkit-slider-thumb{
+  -webkit-appearance:none; width:15px; height:15px; border-radius:50%;
+  background:var(--akzent); margin-top:-6px; border:0;
+}
+#lauf::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:var(--akzent); border:0;}
+#lauf:focus-visible{outline:2px solid var(--akzent); outline-offset:4px; border-radius:4px;}
+
+/* ---------- Gruß ---------- */
+.gruss{
+  margin-top:clamp(30px,6vh,54px); max-width:46ch;
+  font-size:16.5px; font-weight:300; color:var(--vorn);
+  transition:color var(--ueber) ease; text-wrap:pretty;
+}
+.gruss p + p{margin-top:.9em;}
+.gruss .name{font-family:var(--fh); font-stretch:112%; font-weight:800; letter-spacing:-.02em; font-size:20px; margin-top:1.1em;}
+
+/* ---------- Quellenhinweis ---------- */
+.stern-hinweis{color:var(--akzent); text-decoration:none; font-weight:500; padding:0 2px; transition:color var(--ueber) ease;}
+.quelle{
+  margin-top:clamp(28px,5vh,44px); padding-top:16px; max-width:46ch;
+  border-top:1px solid var(--strich);
+  font-size:12.5px; line-height:1.55; color:var(--leise);
+  transition:color var(--ueber) ease, border-color var(--ueber) ease; text-wrap:pretty;
+}
+.quelle span{color:var(--akzent); font-weight:500; transition:color var(--ueber) ease;}
+
+/* ---------- Verweis auf die Hörproben ---------- */
+.mehr{
+  margin-top:22px; display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;
+  padding:11px 18px; border:1.5px solid var(--strich); border-radius:999px;
+  font-family:var(--fm); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--leise); text-decoration:none;
+  transition:color var(--ueber) ease, border-color var(--ueber) ease;
+}
+.mehr b{font-weight:500; color:var(--akzent); transition:color var(--ueber) ease; white-space:nowrap;}
+.mehr i{font-style:normal; display:inline-block; transition:transform .2s ease;}
+.mehr:hover{border-color:var(--akzent);}
+.mehr:hover i{transform:translateX(4px);}
+.mehr:focus-visible{outline:2px solid var(--akzent); outline-offset:4px;}
+
+/* ---------- Musikschalter ---------- */
+#musikknopf{
+  position:fixed; z-index:3; top:16px; right:16px;
+  display:flex; align-items:center; gap:9px;
+  padding:9px 14px 9px 12px; border-radius:999px;
+  border:1.5px solid var(--strich); background:none; color:var(--vorn); cursor:pointer;
+  font-family:var(--fm); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  transition:color var(--ueber) ease, border-color var(--ueber) ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#musikknopf:hover{border-color:var(--akzent);}
+#musikknopf:focus-visible{outline:2px solid var(--akzent); outline-offset:3px;}
+.pegel{display:flex; align-items:flex-end; gap:2.5px; height:13px;}
+.pegel i{width:2.5px; height:4px; border-radius:1px; background:var(--akzent); transition:background var(--ueber) ease;}
+#musikknopf[aria-pressed=true] .pegel i{animation:pegel .9s ease-in-out infinite alternate;}
+#musikknopf[aria-pressed=true] .pegel i:nth-child(2){animation-delay:-.35s;}
+#musikknopf[aria-pressed=true] .pegel i:nth-child(3){animation-delay:-.6s;}
+@keyframes pegel{from{height:3px} to{height:13px}}
+@media (prefers-reduced-motion: reduce){ #musikknopf[aria-pressed=true] .pegel i{animation:none; height:10px;} }
+
+footer{
+  position:relative; z-index:2; width:100%; padding:26px 24px 28px; text-align:center;
+  font-family:var(--fm); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--leise); transition:color var(--ueber) ease;
+}
+footer a{color:inherit; text-decoration:none; border-bottom:1px solid var(--strich);}
+footer a:hover{color:var(--vorn);}
+
+@media (prefers-reduced-motion: reduce){
+  .flut{transition:none;}
+  .marke::before, body.spielt .stern svg{animation:none;}
+  :root{--ueber:0s;}
+}
+</style>
+</head>
+<body>
+<div class="flut" aria-hidden="true"></div>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<button id="musikknopf" type="button" aria-pressed="false">
+  <span class="pegel" aria-hidden="true"><i></i><i></i><i></i></span><span id="musikwort">Musik an</span>
+</button>
+<audio id="musik" src="musik.mp3" loop preload="none"></audio>
+
+<main>
+  <div class="marke">Weihnachtsgruß 2026</div>
+
+  <button class="baum" id="baum" type="button" aria-label="Der innere Klaus abspielen oder anhalten">
+    <span class="stern" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 2.5l4.6 11.2 12.1.9-9.3 7.8 2.9 11.8L20 27.8 9.7 34.2l2.9-11.8-9.3-7.8 12.1-.9z"/></svg>
+    </span>
+    <!-- Äste werden per Skript eingesetzt -->
+    <span class="stamm" aria-hidden="true"></span>
+  </button>
+
+  <h1>Frohe <span>Weihnachten</span></h1>
+
+  <section class="spieler" aria-label="Hörstück">
+    <div class="stueck"><b>Der innere Klaus</b><a class="stern-hinweis" href="#quelle" aria-label="Quellenhinweis">*</a> · Hörstück · <span id="laenge">–:–</span></div>
+    <div class="tasten">
+      <button class="sprung" id="zurueck" type="button" aria-label="15 Sekunden zurück">−15</button>
+      <button id="spiel" type="button" aria-label="Abspielen">
+        <svg class="los" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4.2v16H6zM13.8 4H18v16h-4.2z"/></svg>
+      </button>
+      <button class="sprung" id="vor" type="button" aria-label="15 Sekunden vor">+15</button>
+    </div>
+    <div class="leiste">
+      <span class="zeit" id="jetzt">0:00</span>
+      <input id="lauf" type="range" min="0" max="1000" value="0" step="1" aria-label="Position im Hörstück"/>
+      <span class="zeit" id="rest">–:–</span>
+    </div>
+    <audio id="ton" preload="metadata" src="der-innere-klaus-komplett.mp3"></audio>
+  </section>
+
+  <div class="gruss">
+    <p>Die Welt ist in Aufruhr. Vieles liegt in Trennung, Schmerz und Einsamkeit.</p>
+    <p>Mögen wir die heiligen Nächte nutzen, um uns zu besinnen auf das Einende, Liebende, Verzeihende in uns.</p>
+    <p>Möge die Polarität Balance und Frieden bringen.</p>
+    <p class="name">Adam</p>
+  </div>
+
+  <p class="quelle" id="quelle"><span aria-hidden="true">*</span> „Der innere Klaus“ von Georg Weisfeld, gelesen von Adam Nümm. Erschienen bei Argon Hörbuch.</p>
+
+  <a class="mehr" href="/#hoerproben"><span>Eine von meinen Hörproben</span><b>Alle anhören <i aria-hidden="true">→</i></b></a>
+</main>
+
+<footer><a href="/">Adam Nümm</a> · Synchronsprecher · Off-Sprecher · Berlin</footer>
+
+<script>
+(() => {
+  const body = document.body;
+  const ton = document.getElementById('ton');
+  const baum = document.getElementById('baum');
+  const spiel = document.getElementById('spiel');
+  const lauf = document.getElementById('lauf');
+  const jetzt = document.getElementById('jetzt');
+  const rest = document.getElementById('rest');
+  const laenge = document.getElementById('laenge');
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Baum aus Strichen ---------- */
+  const STUFEN = 4, JE = 6, N = STUFEN * JE;
+  const stamm = baum.querySelector('.stamm');
+  const aeste = [];
+  for (let i = 0; i < N; i++) {
+    const stufe = Math.floor(i / JE), pos = i % JE;
+    const a = document.createElement('span');
+    a.className = 'ast';
+    a.setAttribute('aria-hidden', 'true');
+    a.style.setProperty('--w', (9 + stufe * 15 + pos * 7.6) + '%');
+    baum.insertBefore(a, stamm);
+    aeste.push(a);
+  }
+
+  /* ---------- Zeit ---------- */
+  const mmss = s => {
+    if (!isFinite(s) || s < 0) return '–:–';
+    s = Math.floor(s);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  let zieht = false;
+  function zeige() {
+    const d = ton.duration, t = ton.currentTime;
+    const anteil = isFinite(d) && d > 0 ? t / d : 0;
+    if (!zieht) lauf.value = Math.round(anteil * 1000);
+    lauf.style.setProperty('--p', (lauf.value / 10) + '%');
+    jetzt.textContent = mmss(t);
+    rest.textContent = isFinite(d) ? '−' + mmss(d - t) : '–:–';
+    lauf.setAttribute('aria-valuetext', mmss(t) + ' von ' + mmss(d));
+    /* Der Baum füllt sich von unten nach oben mit dem Fortschritt. */
+    const voll = Math.round(anteil * N);
+    for (let i = 0; i < N; i++) aeste[i].classList.toggle('voll', (N - 1 - i) < voll);
+  }
+  ton.addEventListener('loadedmetadata', () => { laenge.textContent = mmss(ton.duration); zeige(); });
+  ton.addEventListener('timeupdate', zeige);
+  lauf.addEventListener('input', () => {
+    zieht = true;
+    lauf.style.setProperty('--p', (lauf.value / 10) + '%');
+    if (isFinite(ton.duration)) jetzt.textContent = mmss(lauf.value / 1000 * ton.duration);
+  });
+  lauf.addEventListener('change', () => {
+    if (isFinite(ton.duration)) ton.currentTime = lauf.value / 1000 * ton.duration;
+    zieht = false;
+  });
+  const springe = s => { ton.currentTime = Math.max(0, Math.min((ton.duration || 0), ton.currentTime + s)); zeige(); };
+  document.getElementById('zurueck').addEventListener('click', () => springe(-15));
+  document.getElementById('vor').addEventListener('click', () => springe(15));
+
+  /* ---------- Klanganalyse (der Baum atmet mit der Stimme) ---------- */
+  let ctx = null, analyse = null, daten = null;
+  function klang() {
+    if (ctx || !(window.AudioContext || window.webkitAudioContext)) return;
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const quelle = ctx.createMediaElementSource(ton);
+      analyse = ctx.createAnalyser();
+      analyse.fftSize = 128;
+      analyse.smoothingTimeConstant = .82;
+      quelle.connect(analyse);
+      analyse.connect(ctx.destination);
+      daten = new Uint8Array(analyse.frequencyBinCount);
+    } catch (e) { analyse = null; }
+  }
+
+  /* ---------- Abspielen / Anhalten ---------- */
+  function flutVon(el) {
+    const r = el.getBoundingClientRect();
+    body.style.setProperty('--fx', (r.left + r.width / 2) + 'px');
+    body.style.setProperty('--fy', (r.top + r.height / 2) + 'px');
+  }
+  function schalte(von) {
+    flutVon(von || spiel);
+    if (ton.paused) {
+      klang();
+      if (ctx && ctx.state === 'suspended') ctx.resume();
+      ton.play().catch(() => {});
+    } else {
+      ton.pause();
+    }
+  }
+  spiel.addEventListener('click', () => schalte(spiel));
+  baum.addEventListener('click', () => schalte(baum.querySelector('.stern')));
+  ton.addEventListener('play', () => {
+    body.classList.add('an', 'spielt');
+    spiel.setAttribute('aria-label', 'Anhalten');
+    document.querySelector('meta[name=theme-color]').content = '#e0301e';
+    stoss(innerWidth / 2, innerHeight * .3, 26);
+  });
+  const aus = () => {
+    body.classList.remove('an', 'spielt');
+    spiel.setAttribute('aria-label', 'Abspielen');
+    document.querySelector('meta[name=theme-color]').content = '#ffffff';
+  };
+  ton.addEventListener('pause', aus);
+  ton.addEventListener('ended', () => { aus(); ton.currentTime = 0; zeige(); });
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('button, input, a')) return;
+    if (e.code === 'Space') { e.preventDefault(); schalte(spiel); }
+    if (e.code === 'ArrowLeft') springe(-15);
+    if (e.code === 'ArrowRight') springe(15);
+  });
+
+  /* ---------- Musik (leise unter der Seite, schweigt während des Hörstücks) ---------- */
+  const musik = document.getElementById('musik');
+  const musikknopf = document.getElementById('musikknopf');
+  const musikwort = document.getElementById('musikwort');
+  const LAUT = .45;
+  let musikAn = false, pegelIst = 0;
+  musik.volume = 0;
+  musikknopf.addEventListener('click', () => {
+    musikAn = !musikAn;
+    musikknopf.setAttribute('aria-pressed', musikAn);
+    musikwort.textContent = musikAn ? 'Musik aus' : 'Musik an';
+    if (musikAn && ton.paused) musik.play().catch(() => {});
+  });
+  function musikSchritt(dt) {
+    const soll = musikAn && ton.paused ? LAUT : 0;
+    if (soll > 0 && musik.paused) musik.play().catch(() => {});
+    pegelIst += (soll - pegelIst) * Math.min(1, dt * 2.2);
+    try { musik.volume = Math.max(0, Math.min(1, pegelIst)); } catch (e) {}
+    if (soll === 0 && pegelIst < .02 && !musik.paused) musik.pause();
+  }
+  /* Eigener Takt statt Bildtakt: blendet auch, wenn der Tab im Hintergrund liegt. */
+  let musikZeit = performance.now();
+  setInterval(() => {
+    const n = performance.now();
+    musikSchritt(Math.min(1.5, (n - musikZeit) / 1000));
+    musikZeit = n;
+  }, 80);
+
+  /* ---------- Schnee ---------- */
+  const cv = document.getElementById('schnee');
+  const g = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, flocken = [], funken = [];
+  const maus = { x: -999, y: -999 };
+  function neu(oben) {
+    const tiefe = Math.random();                 /* 0 = fern, 1 = nah */
+    return {
+      x: Math.random() * W,
+      y: oben ? -10 : Math.random() * H,
+      r: 1 + tiefe * 2.6,
+      vy: 14 + tiefe * 34,
+      schwung: .4 + Math.random() * .9,
+      phase: Math.random() * 6.28,
+      a: .25 + tiefe * .55,
+      vx: 0
+    };
+  }
+  function mass() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const soll = Math.round(Math.min(170, W * H / 9000) * (ruhig ? .35 : 1));
+    while (flocken.length < soll) flocken.push(neu(false));
+    flocken.length = soll;
+  }
+  addEventListener('resize', mass);
+  addEventListener('pointermove', e => { maus.x = e.clientX; maus.y = e.clientY; }, { passive: true });
+  addEventListener('pointerleave', () => { maus.x = maus.y = -999; });
+  function stoss(x, y, n) {
+    if (ruhig) return;
+    for (let i = 0; i < n; i++) {
+      const w = Math.random() * 6.28, v = 40 + Math.random() * 150;
+      funken.push({ x, y, vx: Math.cos(w) * v, vy: Math.sin(w) * v - 40, r: 1 + Math.random() * 2.4, leben: 1 });
+    }
+  }
+  addEventListener('pointerdown', e => {
+    if (e.target.closest('button, input, a')) return;
+    stoss(e.clientX, e.clientY, 16);
+  });
+
+  let mix = 0, zuletzt = performance.now(), uhr = 0;
+  function bild(jetztMs) {
+    const dt = Math.min(.05, (jetztMs - zuletzt) / 1000); zuletzt = jetztMs; uhr += dt;
+    /* Farbe folgt dem Blatt: rot auf Weiß, weiß auf Rot */
+    const ziel = body.classList.contains('an') ? 1 : 0;
+    mix += (ziel - mix) * Math.min(1, dt * 3.2);
+    const R = Math.round(224 + (255 - 224) * mix), G = Math.round(48 + (255 - 48) * mix), B = Math.round(30 + (255 - 30) * mix);
+    const staerke = .55 + .45 * mix;
+
+    g.clearRect(0, 0, W, H);
+    for (const f of flocken) {
+      const dx = f.x - maus.x, dy = f.y - maus.y, d2 = dx * dx + dy * dy;
+      if (d2 < 12000) { const k = (1 - d2 / 12000) * 260 * dt; const d = Math.sqrt(d2) || 1; f.vx += dx / d * k; f.y += dy / d * k * .4; }
+      f.vx *= .94;
+      f.x += (Math.sin(uhr * f.schwung + f.phase) * 12 + f.vx * 6) * dt;
+      f.y += f.vy * dt * (ruhig ? .5 : 1);
+      if (f.y > H + 8) Object.assign(f, neu(true));
+      if (f.x < -8) f.x = W + 8; else if (f.x > W + 8) f.x = -8;
+      g.fillStyle = `rgba(${R},${G},${B},${(f.a * staerke).toFixed(3)})`;
+      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.2832); g.fill();
+    }
+    for (let i = funken.length - 1; i >= 0; i--) {
+      const p = funken[i];
+      p.vy += 190 * dt; p.vx *= .985; p.x += p.vx * dt; p.y += p.vy * dt; p.leben -= dt * .8;
+      if (p.leben <= 0) { funken.splice(i, 1); continue; }
+      g.fillStyle = `rgba(${R},${G},${B},${(p.leben * .9).toFixed(3)})`;
+      g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.2832); g.fill();
+    }
+
+    /* Äste: mit Ton nach dem Klang, sonst ein ruhiges Atmen */
+    const laeuft = !ton.paused && analyse;
+    if (laeuft) analyse.getByteFrequencyData(daten);
+    for (let i = 0; i < N; i++) {
+      let s;
+      if (laeuft) {
+        const v = daten[1 + Math.floor((N - 1 - i) * 1.25)] / 255;   /* unten die Tiefen */
+        s = .8 + v * .34;
+      } else if (!ton.paused && !ruhig) {
+        s = .93 + Math.sin(uhr * 5 + i * .7) * .07;                 /* Ersatz ohne Analyse */
+      } else {
+        s = ruhig ? 1 : .975 + Math.sin(uhr * 1.1 + i * .32) * .025;
+      }
+      aeste[i].style.setProperty('--s', s.toFixed(3));
+    }
+    requestAnimationFrame(bild);
+  }
+  mass(); zeige(); requestAnimationFrame(bild);
+})();
+</script>
+</body>
+</html>
