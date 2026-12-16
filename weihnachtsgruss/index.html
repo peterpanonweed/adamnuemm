@@ -217,6 +217,22 @@ body.spielt #spiel .los{display:none;}
 @keyframes pegel{from{height:3px} to{height:13px}}
 @media (prefers-reduced-motion: reduce){ #musikknopf[aria-pressed=true] .pegel i{animation:none; height:10px;} }
 
+/* ---------- Zurück zur Hauptseite ---------- */
+#heim{
+  position:fixed; z-index:3; top:16px; left:16px;
+  display:flex; align-items:center; gap:9px;
+  padding:9px 14px 9px 12px; border-radius:999px;
+  border:1.5px solid var(--strich); color:var(--vorn); text-decoration:none; white-space:nowrap;
+  font-family:var(--fm); font-size:11px; line-height:normal; letter-spacing:.14em; text-transform:uppercase;
+  transition:color var(--ueber) ease, border-color var(--ueber) ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#heim i{font-style:normal; color:var(--akzent); transition:color var(--ueber) ease, transform .2s ease;}
+#heim:hover{border-color:var(--akzent);}
+#heim:hover i{transform:translateX(-4px);}
+#heim:focus-visible{outline:2px solid var(--akzent); outline-offset:3px;}
+@media (max-width:640px){ main{padding-top:62px;} }
+
 /* ---------- Versteckte Überraschung unten links ---------- */
 .ueberraschung{
   --ink:#161616; --pop:cubic-bezier(.34,1.56,.64,1); --federn:cubic-bezier(.2,1.9,.4,1);
@@ -224,7 +240,8 @@ body.spielt #spiel .los{display:none;}
   background:none; border:0; padding:0; cursor:pointer; color:var(--ink);
   -webkit-tap-highlight-color:transparent; pointer-events:none;
 }
-.ueberraschung svg{position:absolute; left:0; bottom:0; width:118px; height:auto; overflow:visible; pointer-events:auto;}
+.ueberraschung svg{position:absolute; left:0; bottom:0; width:118px; height:auto; overflow:visible; pointer-events:none;}
+.u-alles{pointer-events:auto;}
 /* Ruhe: nur die Schleife lugt aus dem Bildrand */
 .u-alles{transform:translateY(74px); transition:transform .3s ease;}
 .ueberraschung:hover .u-alles{transform:translateY(68px);}
@@ -300,6 +317,7 @@ footer a:hover{color:var(--vorn);}
 <div class="flut" aria-hidden="true"></div>
 <canvas id="schnee" aria-hidden="true"></canvas>
 
+<a id="heim" href="/" aria-label="Zurück zur Hauptseite von Adam Nümm"><i aria-hidden="true">←</i><span>Adam Nümm</span></a>
 <button id="musikknopf" type="button" aria-pressed="false">
   <span class="pegel" aria-hidden="true"><i></i><i></i><i></i></span><span id="musikwort">Musik an</span>
 </button>
